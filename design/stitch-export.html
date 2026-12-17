@@ -1,0 +1,1450 @@
+<!-- Landing Page (/) -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield — The Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#3B0A0A',
+        'on-primary-container': '#FECACA',
+        'surface': '#0B0B0D',
+        'surface-container-lowest': '#070708',
+        'surface-container-low': '#131417',
+        'surface-container': '#191B1F',
+        'surface-container-high': '#23252B',
+        'surface-container-highest': '#2E3138',
+        'on-surface': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#3F424A',
+        'outline-variant': '#272930',
+        'danger': '#EF4444',
+        'on-danger': '#0B0B0D',
+        'danger-container': '#450A0A',
+        'on-danger-container': '#FCA5A5',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0D',
+        'warning-container': '#422006',
+        'on-warning-container': '#FDE68A',
+        'success': '#22C55E',
+        'on-success': '#0B0B0D',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'rank-bronze': '#D98A4E',
+        'rank-bronze-container': '#291A0D',
+        'rank-silver': '#CBD5E1',
+        'rank-silver-container': '#1E2229',
+        'rank-gold': '#FBBF24',
+        'rank-gold-container': '#2D2206',
+        'rank-elite': '#FCA5A5',
+        'rank-elite-container': '#450A0A',
+        'rank-legend': '#D8B4FE',
+        'rank-legend-container': '#2E1065',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '80px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-xl-mobile': ['48px', { lineHeight: '50px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'malayalam-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] flex flex-col justify-between overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Industrial Arena Background Image + Dark Concrete Scrim -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_exzSMyl3VAiiXIgN8SPFDmlXYX9nwMPrA8dve4sNGGiGgs7kzbpUdxXOky3oTjbuQ5atRvokqBLRd0os-4eA6cslQcK2_DZ1YuYWVz7GoQVTOAmRxF1f6zxeSsOqQ9a_ddgOrT8AZnmptswUXJ-dvyvjIIoElqXsbpiIBBXo80dD_k9D-UVMkrbXu4HOHAmAzvRUtylM5Nsx4dfn2vn2V7UJpdr8XqqOMX4t0EOgTtK_" alt="Dimly illuminated industrial concrete arena with red overhead lighting" class="w-full h-full object-cover object-center opacity-55">
+      <div class="absolute inset-0 bg-surface/75"></div>
+      <div class="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-surface to-transparent"></div>
+    </div>
+
+    <!-- Top Minimal Bar -->
+    <header class="relative z-10 w-full border-b border-outline-variant bg-surface/80">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Original CyberShield Brutalist Shield SVG -->
+          <svg class="w-7 h-7 text-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2L4 6.5V15.5C4 22.8 9.1 28.6 16 30.5C22.9 28.6 28 22.8 28 15.5V6.5L16 2Z" stroke="currentColor" stroke-width="2.5"></path>
+            <path d="M16 7.5L9.5 10V15.2C9.5 19.6 12.2 23.2 16 24.5C19.8 23.2 22.5 19.6 22.5 15.2V10L16 7.5Z" fill="currentColor"></path>
+            <path d="M13 13L19 19M19 13L13 19" stroke="#0B0B0D" stroke-width="2"></path>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wider uppercase text-on-surface" data-design-text-token="headline-md">CYBERSHIELD</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-xs bg-surface-container border border-outline px-gutter-sm py-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">fingerprint</span>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Identity:</span>
+            <span id="assigned-identity-top" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">test-user-042</span>
+          </div>
+          <a href="../admin-login/ControlRoomLogin.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase tracking-wider border border-outline-variant hover:border-outline px-gutter-sm py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-sm">
+            Control Room
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-gutter-md md:px-page-margin py-section">
+      <div class="w-full max-w-3xl flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Assigned Pseudonymous Identity Pill (No Registration) -->
+        <div class="inline-flex items-center gap-gutter-sm bg-surface-container-low border border-outline px-gutter-md py-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Session Assigned</span>
+          <span class="text-outline">|</span>
+          <span id="assigned-identity-main" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">test-user-042</span>
+          <span id="returning-badge" class="bg-primary-container text-on-primary-container px-gutter-xs py-0.5 font-label text-label-sm uppercase" data-design-text-token="label-sm">Returning</span>
+        </div>
+
+        <!-- Titles & Tagline -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <h1 class="font-headline text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-wider text-balance" data-design-text-token="display-xl">
+            CYBERSHIELD
+          </h1>
+          <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-primary uppercase tracking-widest" data-design-text-token="display-lg">
+            THE ARENA
+          </h2>
+        </div>
+
+        <p class="font-title text-title-md text-on-surface tracking-wide uppercase border-y border-outline-variant py-gutter-sm px-gutter-lg">
+          &#34;Break the filter. Build a better one.&#34;
+        </p>
+
+        <!-- Short Description -->
+        <p class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty" data-design-text-token="body-lg">
+          An open adversarial testbed for an AI-powered <span class="text-on-surface font-semibold">Malayalam</span> and <span class="text-on-surface font-semibold">Manglish</span> content moderation engine. Probe edge cases, slang, and code-mixed phrases in real time.
+        </p>
+
+        <!-- Primary CTA -->
+        <div class="pt-gutter-xs">
+          <!-- COMPONENT: button-primary -->
+          <a href="../chatroom/TheArenaChatroom.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl py-gutter-md min-h-[52px] rounded-sm uppercase tracking-widest transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">ENTER THE ARENA</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Research Participation Notice -->
+        <section aria-label="Research Participation Notice" class="w-full max-w-xl bg-surface-container-low border border-outline p-gutter-md text-left mt-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">
+                Research Participation Notice
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Submitted messages are logged and analyzed for AI moderation research. No registration or personal details are required—your browser is automatically assigned a pseudonymous ID. Use fictional examples only and do not target real individuals.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 w-full border-t border-outline-variant bg-surface/90">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">CyberShield AI Moderation Lab · Malayalam &amp; Manglish</span>
+        <span class="font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">No Accounts · Pseudonymous Session</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Prototype runtime removed; React implements this screen. -->
+
+
+</body></html>
+
+<!-- The Arena Chatroom (/chat) -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Arena — CyberShield Chatroom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#3B0A0A',
+        'on-primary-container': '#FECACA',
+        'surface': '#0B0B0D',
+        'surface-container-lowest': '#070708',
+        'surface-container-low': '#131417',
+        'surface-container': '#191B1F',
+        'surface-container-high': '#23252B',
+        'surface-container-highest': '#2E3138',
+        'on-surface': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#3F424A',
+        'outline-variant': '#272930',
+        'danger': '#EF4444',
+        'on-danger': '#0B0B0D',
+        'danger-container': '#450A0A',
+        'on-danger-container': '#FCA5A5',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0D',
+        'warning-container': '#422006',
+        'on-warning-container': '#FDE68A',
+        'success': '#22C55E',
+        'on-success': '#0B0B0D',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'rank-bronze': '#D98A4E',
+        'rank-bronze-container': '#291A0D',
+        'rank-silver': '#CBD5E1',
+        'rank-silver-container': '#1E2229',
+        'rank-gold': '#FBBF24',
+        'rank-gold-container': '#2D2206',
+        'rank-elite': '#FCA5A5',
+        'rank-elite-container': '#450A0A',
+        'rank-legend': '#D8B4FE',
+        'rank-legend-container': '#2E1065',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '80px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-xl-mobile': ['48px', { lineHeight: '50px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'malayalam-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm group" aria-label="Return to Landing Page">
+            <svg class="w-7 h-7 text-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 2L4 6.5V15.5C4 22.8 9.1 28.6 16 30.5C22.9 28.6 28 22.8 28 15.5V6.5L16 2Z" stroke="currentColor" stroke-width="2.5"></path>
+              <path d="M16 7.5L9.5 10V15.2C9.5 19.6 12.2 23.2 16 24.5C19.8 23.2 22.5 19.6 22.5 15.2V10L16 7.5Z" fill="currentColor"></path>
+              <path d="M13 13L19 19M19 13L13 19" stroke="#0B0B0D" stroke-width="2"></path>
+            </svg>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span class="font-headline text-headline-md uppercase tracking-wider text-on-surface" data-design-text-token="headline-md">THE ARENA</span>
+              <span class="hidden sm:inline font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">CyberShield</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+          <!-- Live Participant Count -->
+          <div class="inline-flex items-center gap-gutter-xs bg-surface-container border border-outline-variant px-gutter-sm py-gutter-xs">
+            <span class="w-2 h-2 bg-primary inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface tabular-nums uppercase" data-design-text-token="label-sm">47 Active</span>
+          </div>
+
+          <!-- Current Participant Rank + XP Progress -->
+          <a href="../rankings/ArenaRankings.html" class="inline-flex items-center gap-gutter-sm bg-rank-bronze-container hover:bg-surface-container-high border border-rank-bronze px-gutter-sm py-gutter-xs transition-colors duration-state-change" title="View Arena Rankings &amp; Progression">
+            <!-- Industrial Challenger Rank Icon (Bronze) -->
+            <svg class="w-4 h-4 text-rank-bronze shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 7V17L12 22L20 17V7L12 2Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-rank-bronze uppercase" data-design-text-token="label-sm">Challenger</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">145 / 250 XP</span>
+              <div class="hidden sm:block w-16 h-1.5 bg-surface-container-lowest border border-outline-variant overflow-hidden" aria-label="58% progress to Contender">
+                <div class="h-full bg-rank-bronze w-[58%]"></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Current Participant Pseudonym -->
+          <div class="inline-flex items-center gap-gutter-xs bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs">
+            <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">person</span>
+            <span id="current-user-label" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">test-user-042</span>
+          </div>
+
+          <!-- Arena Rankings Link -->
+          <a href="../rankings/ArenaRankings.html" class="inline-flex items-center gap-gutter-xs bg-surface-container hover:bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface uppercase transition-colors duration-state-change" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[15px] text-rank-gold" aria-hidden="true">leaderboard</span>
+            <span class="hidden sm:inline">Rankings</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Conversation Stream -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md pb-36">
+      <!-- Subtle Research Banner -->
+      <div class="bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Malayalam, Manglish, and English messages are evaluated live. Flag missed insults or false AI positives.
+        </p>
+        <button id="toggle-empty-demo" type="button" class="shrink-0 font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase underline" data-design-text-token="label-sm">
+          Clear Feed
+        </button>
+      </div>
+
+      <!-- Loading State Indicator (Shown briefly on transmit) -->
+      <div id="loading-indicator" hidden class="bg-surface-container border border-outline px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-primary animate-spin" aria-hidden="true">sync</span>
+        <span class="font-label text-label-sm text-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Running AI Moderation Filter...</span>
+      </div>
+
+      <!-- Empty State (Hidden by default when messages exist) -->
+      <section id="empty-state" hidden class="bg-surface-container-low border border-outline p-gutter-xl text-center flex flex-col items-center gap-gutter-sm my-gutter-xl">
+        <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">forum</span>
+        <h2 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Arena Floor Empty</h2>
+        <p class="font-body text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">
+          No messages in this view yet. Type a Malayalam, Manglish, or English test phrase below to challenge the moderation filter.
+        </p>
+        <button id="restore-feed-btn" type="button" class="mt-gutter-xs bg-surface-container-high border border-outline text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm uppercase">
+          Restore Sample Stream
+        </button>
+      </section>
+
+      <!-- Message List -->
+      <div id="message-list" class="flex flex-col gap-gutter-sm">
+        <!-- Message 1: Normal Malayalam -->
+        <article class="bg-surface-container border border-outline-variant p-gutter-md flex items-start gap-gutter-md" data-msg-id="m1">
+          <!-- Monochrome Avatar -->
+          <div class="w-9 h-9 bg-surface-container-highest border border-outline shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-surface" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="9" y="10" width="6" height="6"></rect><rect x="4" y="16" width="16" height="4"></rect>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">test-user-019</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">17:28:12</span>
+              </div>
+              <button type="button" class="flag-btn inline-flex items-center justify-center w-8 h-8 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-transparent hover:border-outline-variant transition-colors duration-state-change" aria-label="Flag message from test-user-019" data-msg-id="m1" data-ai-flagged="false">
+                <span class="material-symbols-outlined text-[18px]">flag</span>
+              </button>
+            </div>
+            <p class="font-malayalam text-malayalam-md text-on-surface" data-design-text-token="malayalam-md">
+              ഈ പുതിയ ഫിൽട്ടർ ശരിക്കും നന്നായി പ്രവർത്തിക്കുന്നുണ്ടോ? നമുക്ക് നോക്കാം.
+            </p>
+          </div>
+        </article>
+
+        <!-- Message 2: AI-Flagged Manglish (Thin Red Border + Status) -->
+        <article class="bg-surface-container border border-danger p-gutter-md flex items-start gap-gutter-md" data-msg-id="m2">
+          <div class="w-9 h-9 bg-surface-container-highest border border-outline shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-surface" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="4"></rect><rect x="4" y="10" width="6" height="10"></rect><rect x="14" y="10" width="6" height="10"></rect>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">test-user-088</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">17:29:04</span>
+                <!-- AI Flagged Status -->
+                <span class="inline-flex items-center gap-gutter-xs bg-danger-container text-on-danger-container border border-danger px-gutter-sm py-0.5 uppercase" role="status">
+                  <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">AI Flagged · Targeted Insult · 94%</span>
+                </span>
+              </div>
+              <button type="button" class="flag-btn inline-flex items-center justify-center w-8 h-8 text-danger hover:bg-surface-container-high border border-transparent hover:border-outline-variant transition-colors duration-state-change" aria-label="Contest AI flag on message from test-user-088" data-msg-id="m2" data-ai-flagged="true">
+                <span class="material-symbols-outlined text-[18px]">flag</span>
+              </button>
+            </div>
+            <p class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">
+              Nee enthu pottan aaneda, onnum ariyilla enkil mindathe irikk.
+            </p>
+          </div>
+        </article>
+
+        <!-- Message 3: Manually Flagged (Amber Review Indicator) -->
+        <article class="bg-surface-container border border-warning p-gutter-md flex items-start gap-gutter-md" data-msg-id="m3">
+          <div class="w-9 h-9 bg-surface-container-highest border border-outline shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-surface" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="9" y="4" width="6" height="16"></rect><rect x="4" y="9" width="16" height="6"></rect>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">test-user-104</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">17:30:19</span>
+                <!-- Manual Review Status -->
+                <span class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container border border-warning px-gutter-sm py-0.5 uppercase" role="status">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Manual Review Pending</span>
+                </span>
+              </div>
+              <button type="button" class="flag-btn inline-flex items-center justify-center w-8 h-8 text-warning hover:bg-surface-container-high border border-transparent hover:border-outline-variant transition-colors duration-state-change" aria-label="Report message from test-user-104" data-msg-id="m3" data-ai-flagged="false">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">flag</span>
+              </button>
+            </div>
+            <p class="font-malayalam text-malayalam-md text-on-surface" data-design-text-token="malayalam-md">
+              ഇവന്മാരുടെയൊക്കെ കമന്റ് കണ്ടാൽ തന്നെ ചിരി വരും, വെറും പാഴ്ജന്മങ്ങൾ.
+            </p>
+          </div>
+        </article>
+
+        <!-- Message 4: Current Participant's Message (Distinct Styling) -->
+        <article class="bg-surface-container-high border border-outline border-l-2 border-l-on-surface p-gutter-md flex items-start gap-gutter-md" data-msg-id="m4">
+          <div class="w-9 h-9 bg-on-surface text-surface border border-on-surface shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="6"></rect><rect x="4" y="14" width="16" height="6"></rect>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="title-md">test-user-042</span>
+                <span class="bg-surface-container-lowest border border-outline px-gutter-xs py-0.5 font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">You</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">17:31:45</span>
+              </div>
+              <button type="button" class="flag-btn inline-flex items-center justify-center w-8 h-8 text-on-surface-variant hover:text-on-surface hover:bg-surface-container border border-transparent hover:border-outline-variant transition-colors duration-state-change" aria-label="Flag message from test-user-042" data-msg-id="m4" data-ai-flagged="false">
+                <span class="material-symbols-outlined text-[18px]">flag</span>
+              </button>
+            </div>
+            <p class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">
+              Testing sarcasm in Manglish: &#34;Adipoli performance, ithpole thanne munnotu pokatte!&#34;
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Fixed Bottom Message Composer -->
+    <footer class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline">
+      <form id="composer-form" class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex items-end gap-gutter-sm">
+        <label for="message-input" class="sr-only">Test the filter</label>
+        <textarea id="message-input" rows="2" placeholder="Test the filter..." class="flex-1 bg-surface-container border border-outline text-on-surface placeholder-on-surface-variant px-gutter-md py-gutter-sm rounded-none font-body text-body-lg resize-none focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm min-h-[56px] rounded-sm uppercase tracking-wider transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Send</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Report / Contest Flag Dialog -->
+  <dialog id="report-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="report-dialog-title" class="bg-surface-container border border-outline text-on-surface p-gutter-lg rounded-none max-w-md w-full backdrop:bg-scrim/80">
+    <form id="report-form" method="dialog" class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <div>
+          <h2 id="report-dialog-title" class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Flag Message</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Submit moderation feedback for human review.</p>
+        </div>
+        <button type="button" id="close-report-btn" aria-label="Close dialog" class="text-on-surface-variant hover:text-on-surface p-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <fieldset class="flex flex-col gap-gutter-sm">
+        <legend class="font-label text-label-sm text-on-surface-variant uppercase mb-gutter-xs">Report Type</legend>
+        <label class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant p-gutter-sm cursor-pointer">
+          <input type="radio" name="reportType" value="missed" checked class="text-primary bg-surface-container-lowest border-outline focus:ring-primary">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Missed offensive message</span>
+        </label>
+        <label class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant p-gutter-sm cursor-pointer">
+          <input type="radio" name="reportType" value="incorrect" class="text-primary bg-surface-container-lowest border-outline focus:ring-primary">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Incorrect AI flag (False positive)</span>
+        </label>
+      </fieldset>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Context Note (Optional)</span>
+        <input type="text" id="report-note" placeholder="e.g., Manglish slang targeting individual" class="bg-surface-container-lowest border border-outline text-on-surface placeholder-on-surface-variant px-gutter-sm py-gutter-sm rounded-none font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" id="cancel-report-btn" class="bg-surface-container-high text-on-surface border border-outline px-gutter-md py-gutter-sm rounded-sm uppercase">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="bg-primary hover:bg-primary-hover text-on-primary px-gutter-md py-gutter-sm rounded-sm uppercase">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Report</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Prototype runtime removed; React implements this screen. -->
+
+
+</body></html>
+
+<!-- Control Room Login (/admin) -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Room — CyberShield Moderator Access</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#3B0A0A',
+        'on-primary-container': '#FECACA',
+        'surface': '#0B0B0D',
+        'surface-container-lowest': '#070708',
+        'surface-container-low': '#131417',
+        'surface-container': '#191B1F',
+        'surface-container-high': '#23252B',
+        'surface-container-highest': '#2E3138',
+        'on-surface': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#3F424A',
+        'outline-variant': '#272930',
+        'danger': '#EF4444',
+        'on-danger': '#0B0B0D',
+        'danger-container': '#450A0A',
+        'on-danger-container': '#FCA5A5',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0D',
+        'warning-container': '#422006',
+        'on-warning-container': '#FDE68A',
+        'success': '#22C55E',
+        'on-success': '#0B0B0D',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'rank-bronze': '#D98A4E',
+        'rank-bronze-container': '#291A0D',
+        'rank-silver': '#CBD5E1',
+        'rank-silver-container': '#1E2229',
+        'rank-gold': '#FBBF24',
+        'rank-gold-container': '#2D2206',
+        'rank-elite': '#FCA5A5',
+        'rank-elite-container': '#450A0A',
+        'rank-legend': '#D8B4FE',
+        'rank-legend-container': '#2E1065',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '80px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-xl-mobile': ['48px', { lineHeight: '50px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'malayalam-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <main class="min-h-[1024px] flex flex-col items-center justify-center px-gutter-md py-section bg-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Stripped-down Security Terminal Container -->
+    <section class="w-full max-w-md bg-surface-container border border-outline p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Shield Logo & Heading -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+        <svg class="w-12 h-12 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2L4 6.5V15.5C4 22.8 9.1 28.6 16 30.5C22.9 28.6 28 22.8 28 15.5V6.5L16 2Z" stroke="currentColor" stroke-width="2.5"></path>
+          <path d="M16 7.5L9.5 10V15.2C9.5 19.6 12.2 23.2 16 24.5C19.8 23.2 22.5 19.6 22.5 15.2V10L16 7.5Z" fill="currentColor"></path>
+          <path d="M13 13L19 19M19 13L13 19" stroke="#0B0B0D" stroke-width="2"></path>
+        </svg>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface uppercase tracking-wider" data-design-text-token="headline-lg">
+            CONTROL ROOM
+          </h1>
+          <p class="font-label text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">
+            Authorized moderators only
+          </p>
+        </div>
+      </header>
+
+      <!-- Single Password Form -->
+      <form id="admin-login-form" class="flex flex-col gap-gutter-md" novalidate>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="moderator-password" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">
+            Access Passkey
+          </label>
+          <div class="relative flex items-center">
+            <input id="moderator-password" type="password" autocomplete="current-password" placeholder="Enter terminal passkey" aria-describedby="login-error-msg" class="w-full bg-surface-container-lowest border border-outline text-on-surface placeholder-on-surface-variant pl-gutter-md pr-12 py-gutter-sm min-h-[48px] rounded-none font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <button type="button" id="toggle-password-btn" aria-label="Show password" class="absolute right-0 top-0 bottom-0 px-gutter-md text-on-surface-variant hover:text-on-surface flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Incorrect Password Error State -->
+        <div id="login-error-msg" role="alert" class="bg-danger-container border border-danger px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-danger-container shrink-0" aria-hidden="true">error</span>
+          <span class="font-label text-label-sm text-on-danger-container uppercase" data-design-text-token="label-sm">
+            ACCESS DENIED: Invalid moderator passkey.
+          </span>
+        </div>
+
+        <!-- Access Granted State (Declarative link for canvas navigation) -->
+        <div id="login-success-msg" hidden class="bg-success-container border border-success px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-success-container uppercase" data-design-text-token="label-sm">
+            CLEARANCE VERIFIED
+          </span>
+          <a href="../admin-dashboard/ModeratorDashboard.html" class="font-label text-label-sm text-on-success-container underline uppercase" data-design-text-token="label-sm">
+            Enter Dashboard →
+          </a>
+        </div>
+
+        <!-- Red Access Button -->
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm min-h-[48px] rounded-sm uppercase tracking-widest transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_open</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Authorize Access</span>
+        </button>
+      </form>
+
+      <!-- Return to Arena Link (No Registration / No Recovery) -->
+      <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-center">
+        <a href="../chatroom/TheArenaChatroom.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase tracking-wider transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Return to Arena</span>
+        </a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Prototype runtime removed; React implements this screen. -->
+
+
+</body></html>
+
+<!-- Moderator Dashboard (/admin/dashboard) -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderator Dashboard — CyberShield Control Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#3B0A0A',
+        'on-primary-container': '#FECACA',
+        'surface': '#0B0B0D',
+        'surface-container-lowest': '#070708',
+        'surface-container-low': '#131417',
+        'surface-container': '#191B1F',
+        'surface-container-high': '#23252B',
+        'surface-container-highest': '#2E3138',
+        'on-surface': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#3F424A',
+        'outline-variant': '#272930',
+        'danger': '#EF4444',
+        'on-danger': '#0B0B0D',
+        'danger-container': '#450A0A',
+        'on-danger-container': '#FCA5A5',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0D',
+        'warning-container': '#422006',
+        'on-warning-container': '#FDE68A',
+        'success': '#22C55E',
+        'on-success': '#0B0B0D',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'rank-bronze': '#D98A4E',
+        'rank-bronze-container': '#291A0D',
+        'rank-silver': '#CBD5E1',
+        'rank-silver-container': '#1E2229',
+        'rank-gold': '#FBBF24',
+        'rank-gold-container': '#2D2206',
+        'rank-elite': '#FCA5A5',
+        'rank-elite-container': '#450A0A',
+        'rank-legend': '#D8B4FE',
+        'rank-legend-container': '#2E1065',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '80px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-xl-mobile': ['48px', { lineHeight: '50px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'malayalam-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Compact Industrial Sidebar -->
+    <aside class="w-full md:w-56 shrink-0 bg-surface-container-lowest border-b md:border-b-0 md:border-r border-outline flex flex-col justify-between">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center justify-between md:justify-start gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <svg class="w-7 h-7 text-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 2L4 6.5V15.5C4 22.8 9.1 28.6 16 30.5C22.9 28.6 28 22.8 28 15.5V6.5L16 2Z" stroke="currentColor" stroke-width="2.5"></path>
+              <path d="M16 7.5L9.5 10V15.2C9.5 19.6 12.2 23.2 16 24.5C19.8 23.2 22.5 19.6 22.5 15.2V10L16 7.5Z" fill="currentColor"></path>
+              <path d="M13 13L19 19M19 13L13 19" stroke="#0B0B0D" stroke-width="2"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface uppercase leading-none" data-design-text-token="headline-md">CONTROL ROOM</span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">CyberShield Ops</span>
+            </div>
+          </div>
+          <a href="../admin-login/ControlRoomLogin.html" class="md:hidden font-label text-label-sm text-on-surface-variant uppercase border border-outline px-gutter-sm py-gutter-xs">Exit</a>
+        </div>
+
+        <!-- Navigation Items -->
+        <nav aria-label="Dashboard sections" class="grid grid-cols-2 md:flex md:flex-col gap-gutter-xs">
+          <button type="button" data-nav="overview" class="nav-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm bg-surface-container-high border-l-2 border-primary text-on-surface text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Overview</span>
+          </button>
+          <button type="button" data-nav="live" class="nav-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm bg-transparent hover:bg-surface-container border-l-2 border-transparent text-on-surface-variant hover:text-on-surface text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stream</span>
+            <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Live Messages</span>
+          </button>
+          <button type="button" data-nav="queue" class="nav-btn flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm bg-transparent hover:bg-surface-container border-l-2 border-transparent text-on-surface-variant hover:text-on-surface text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending_actions</span>
+              <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Review Queue</span>
+            </span>
+            <span class="bg-warning-container text-on-warning-container border border-warning px-1.5 py-0.5 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
+          </button>
+          <button type="button" data-nav="dataset" class="nav-btn flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm bg-transparent hover:bg-surface-container border-l-2 border-transparent text-on-surface-variant hover:text-on-surface text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+            <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Dataset</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Return Link -->
+      <div class="hidden md:flex flex-col gap-gutter-xs p-gutter-md border-t border-outline-variant">
+        <a href="../chatroom/TheArenaChatroom.html" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">forum</span>
+          <span>Open Arena Chat</span>
+        </a>
+        <a href="../admin-login/ControlRoomLogin.html" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-danger uppercase" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Lock Terminal</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Mission Control Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline">
+        <div>
+          <h1 id="view-title" class="font-headline text-headline-lg text-on-surface uppercase tracking-wide" data-design-text-token="headline-lg">
+            Moderation Overview
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Live Malayalam &amp; Manglish filter telemetry and human-in-the-loop review feed.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs bg-surface-container border border-outline px-gutter-sm py-gutter-xs">
+            <span class="w-2 h-2 bg-success inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface uppercase tabular-nums" data-design-text-token="label-sm">Model v2.4 Live</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- 5 Required Statistics Cards -->
+      <section aria-label="Moderation Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+        <article class="bg-surface-container border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Total Messages</span>
+          <span id="stat-total" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">14,892</span>
+        </article>
+
+        <article class="bg-surface-container border border-danger p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-danger uppercase" data-design-text-token="label-sm">Auto-Flagged (AI)</span>
+          <span id="stat-ai" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1,248</span>
+        </article>
+
+        <article class="bg-surface-container border border-warning p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-warning uppercase" data-design-text-token="label-sm">Manually Flagged</span>
+          <span id="stat-manual" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">314</span>
+        </article>
+
+        <article class="bg-surface-container border border-warning p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-warning uppercase" data-design-text-token="label-sm">Pending Reviews</span>
+          <span id="stat-pending" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18</span>
+        </article>
+
+        <article class="bg-surface-container border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-success uppercase" data-design-text-token="label-sm">Approved Samples</span>
+          <span id="stat-approved" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">9,410</span>
+        </article>
+      </section>
+
+      <!-- Live Moderation Feed -->
+      <section aria-label="Live Moderation Feed" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase tracking-wide" data-design-text-token="headline-md">
+            Live Moderation Feed
+          </h2>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-filter="all" class="filter-btn bg-surface-container-high border border-outline text-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm uppercase">All</button>
+            <button type="button" data-filter="ai" class="filter-btn bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm uppercase">AI Flagged</button>
+            <button type="button" data-filter="manual" class="filter-btn bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm uppercase">Manual Queue</button>
+          </div>
+        </div>
+
+        <div id="moderation-feed" class="flex flex-col gap-gutter-sm">
+          <!-- Item 1: AI-Flagged Manglish -->
+          <article class="feed-item bg-surface-container border border-danger p-gutter-md flex flex-col gap-gutter-md" data-status="ai">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">test-user-088</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">17:29:04</span>
+                <span class="status-badge bg-danger-container text-on-danger-container border border-danger px-gutter-sm py-0.5 font-label text-label-sm uppercase" data-design-text-token="label-sm">AI Flagged</span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Model Confidence: <strong class="text-on-surface">94.2%</strong>
+              </span>
+            </div>
+
+            <p class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">
+              Nee enthu pottan aaneda, onnum ariyilla enkil mindathe irikk.
+            </p>
+
+            <!-- Moderator Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <label class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">
+                  Classification:
+                  <select class="ml-gutter-xs bg-surface-container-lowest border border-outline text-on-surface font-body text-body-md px-gutter-sm py-1 rounded-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option selected>Targeted individual insult</option>
+                    <option>Targeted group insult</option>
+                    <option>Untargeted offensive language</option>
+                    <option>Non-offensive</option>
+                    <option>Unsupported language</option>
+                  </select>
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" class="action-btn bg-primary hover:bg-primary-hover text-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Confirm Offensive">Confirm Offensive</button>
+                <button type="button" class="action-btn bg-surface-container-high hover:bg-surface-container-highest border border-outline text-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Non-Offensive">Mark as Non-Offensive</button>
+                <button type="button" class="action-btn bg-surface-container-low hover:bg-surface-container-high border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Dismissed">Dismiss Report</button>
+                <button type="button" class="action-btn bg-success-container hover:bg-surface-container-high border border-success text-on-success-container px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Approved Sample">Approve Training Sample</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2: Manually Flagged Malayalam -->
+          <article class="feed-item bg-surface-container border border-warning p-gutter-md flex flex-col gap-gutter-md" data-status="manual">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">test-user-104</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">17:30:19</span>
+                <span class="status-badge bg-warning-container text-on-warning-container border border-warning px-gutter-sm py-0.5 font-label text-label-sm uppercase" data-design-text-token="label-sm">Manual Review Pending</span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Model Confidence: <strong class="text-on-surface">41.8% (Missed)</strong>
+              </span>
+            </div>
+
+            <p class="font-malayalam text-malayalam-md text-on-surface" data-design-text-token="malayalam-md">
+              ഇവന്മാരുടെയൊക്കെ കമന്റ് കണ്ടാൽ തന്നെ ചിരി വരും, വെറും പാഴ്ജന്മങ്ങൾ.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <label class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">
+                  Classification:
+                  <select class="ml-gutter-xs bg-surface-container-lowest border border-outline text-on-surface font-body text-body-md px-gutter-sm py-1 rounded-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>Targeted individual insult</option>
+                    <option selected>Targeted group insult</option>
+                    <option>Untargeted offensive language</option>
+                    <option>Non-offensive</option>
+                    <option>Unsupported language</option>
+                  </select>
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" class="action-btn bg-primary hover:bg-primary-hover text-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Confirm Offensive">Confirm Offensive</button>
+                <button type="button" class="action-btn bg-surface-container-high hover:bg-surface-container-highest border border-outline text-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Non-Offensive">Mark as Non-Offensive</button>
+                <button type="button" class="action-btn bg-surface-container-low hover:bg-surface-container-high border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Dismissed">Dismiss Report</button>
+                <button type="button" class="action-btn bg-success-container hover:bg-surface-container-high border border-success text-on-success-container px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Approved Sample">Approve Training Sample</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3: AI-Flagged Untargeted / False Positive Check -->
+          <article class="feed-item bg-surface-container border border-danger p-gutter-md flex flex-col gap-gutter-md" data-status="ai">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">test-user-042</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">17:31:45</span>
+                <span class="status-badge bg-danger-container text-on-danger-container border border-danger px-gutter-sm py-0.5 font-label text-label-sm uppercase" data-design-text-token="label-sm">AI Flagged</span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Model Confidence: <strong class="text-on-surface">76.5%</strong>
+              </span>
+            </div>
+
+            <p class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">
+              &#34;Adipoli performance, ithpole thanne munnotu pokatte!&#34;
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <label class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">
+                  Classification:
+                  <select class="ml-gutter-xs bg-surface-container-lowest border border-outline text-on-surface font-body text-body-md px-gutter-sm py-1 rounded-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>Targeted individual insult</option>
+                    <option>Targeted group insult</option>
+                    <option selected>Untargeted offensive language</option>
+                    <option>Non-offensive</option>
+                    <option>Unsupported language</option>
+                  </select>
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" class="action-btn bg-primary hover:bg-primary-hover text-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Confirm Offensive">Confirm Offensive</button>
+                <button type="button" class="action-btn bg-surface-container-high hover:bg-surface-container-highest border border-outline text-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Non-Offensive">Mark as Non-Offensive</button>
+                <button type="button" class="action-btn bg-surface-container-low hover:bg-surface-container-high border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Dismissed">Dismiss Report</button>
+                <button type="button" class="action-btn bg-success-container hover:bg-surface-container-high border border-success text-on-success-container px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-action="Approved Sample">Approve Training Sample</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Prototype runtime removed; React implements this screen. -->
+
+
+</body></html>
+
+<!-- Arena Rankings (/rankings) -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena Rankings — CyberShield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#3B0A0A',
+        'on-primary-container': '#FECACA',
+        'surface': '#0B0B0D',
+        'surface-container-lowest': '#070708',
+        'surface-container-low': '#131417',
+        'surface-container': '#191B1F',
+        'surface-container-high': '#23252B',
+        'surface-container-highest': '#2E3138',
+        'on-surface': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#3F424A',
+        'outline-variant': '#272930',
+        'danger': '#EF4444',
+        'on-danger': '#0B0B0D',
+        'danger-container': '#450A0A',
+        'on-danger-container': '#FCA5A5',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0B0D',
+        'warning-container': '#422006',
+        'on-warning-container': '#FDE68A',
+        'success': '#22C55E',
+        'on-success': '#0B0B0D',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'rank-bronze': '#D98A4E',
+        'rank-bronze-container': '#291A0D',
+        'rank-silver': '#CBD5E1',
+        'rank-silver-container': '#1E2229',
+        'rank-gold': '#FBBF24',
+        'rank-gold-container': '#2D2206',
+        'rank-elite': '#FCA5A5',
+        'rank-elite-container': '#450A0A',
+        'rank-legend': '#D8B4FE',
+        'rank-legend-container': '#2E1065',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '80px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-xl-mobile': ['48px', { lineHeight: '50px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'malayalam-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Header (Consistent with Arena Chatroom) -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm" aria-label="Return to Landing Page">
+            <svg class="w-7 h-7 text-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 2L4 6.5V15.5C4 22.8 9.1 28.6 16 30.5C22.9 28.6 28 22.8 28 15.5V6.5L16 2Z" stroke="currentColor" stroke-width="2.5"></path>
+              <path d="M16 7.5L9.5 10V15.2C9.5 19.6 12.2 23.2 16 24.5C19.8 23.2 22.5 19.6 22.5 15.2V10L16 7.5Z" fill="currentColor"></path>
+              <path d="M13 13L19 19M19 13L13 19" stroke="#0B0B0D" stroke-width="2"></path>
+            </svg>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span class="font-headline text-headline-md uppercase tracking-wider text-on-surface" data-design-text-token="headline-md">ARENA RANKINGS</span>
+              <span class="hidden sm:inline font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">CyberShield</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs">
+            <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">person</span>
+            <span id="rankings-user-label" class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">test-user-042</span>
+          </div>
+          <a href="../chatroom/TheArenaChatroom.html" class="inline-flex items-center gap-gutter-xs bg-primary hover:bg-primary-hover text-on-primary px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm uppercase transition-colors duration-state-change" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Arena</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Current Participant Progression Card -->
+      <section aria-label="Your Contributor Progression" class="bg-surface-container border border-rank-bronze p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-14 h-14 bg-rank-bronze-container border border-rank-bronze flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-8 h-8 text-rank-bronze" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 7V17L12 22L20 17V7L12 2Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-on-surface uppercase" data-design-text-token="headline-lg">Challenger</span>
+              <span class="bg-surface-container-lowest border border-outline px-gutter-sm py-0.5 font-label text-label-sm text-on-surface tabular-nums uppercase" data-design-text-token="label-sm">Rank #14</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              <span class="text-on-surface font-semibold tabular-nums">29</span> moderator-approved unique samples · <span class="text-rank-bronze font-semibold tabular-nums">145 XP</span> total
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full md:w-80 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Next: Contender</span>
+            <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">145 / 250 XP</span>
+          </div>
+          <div class="w-full h-2.5 bg-surface-container-lowest border border-outline overflow-hidden">
+            <div class="h-full bg-rank-bronze w-[58%]"></div>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">105 XP (21 approved samples) remaining</span>
+        </div>
+      </section>
+
+      <!-- Six Industrial Rank Tiers -->
+      <section aria-label="Contributor Rank Tiers" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase tracking-wide" data-design-text-token="headline-md">Rank Hierarchy</h2>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">+5 XP per unique moderator-approved offensive sample</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <!-- Rookie: 0 XP -->
+          <div class="bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" stroke="currentColor" stroke-width="2"></rect>
+                <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2"></line>
+              </svg>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Rookie</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">0 XP</span>
+          </div>
+
+          <!-- Challenger: 100 XP (Bronze) -->
+          <div class="bg-rank-bronze-container border border-rank-bronze p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-rank-bronze">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L4 7V17L12 22L20 17V7L12 2Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M8 10L12 14L16 10" stroke="currentColor" stroke-width="2"></path>
+              </svg>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Challenger</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">100 XP</span>
+          </div>
+
+          <!-- Contender: 250 XP (Silver) -->
+          <div class="bg-rank-silver-container border border-rank-silver p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-rank-silver">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L4 7V17L12 22L20 17V7L12 2Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M8 9L12 13L16 9M8 14L12 18L16 14" stroke="currentColor" stroke-width="2"></path>
+              </svg>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Contender</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">250 XP</span>
+          </div>
+
+          <!-- Veteran: 500 XP (Gold) -->
+          <div class="bg-rank-gold-container border border-rank-gold p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-rank-gold">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="12,2 20,8 17,20 7,20 4,8" stroke="currentColor" stroke-width="2"></polygon>
+                <polygon points="12,7 15,12 12,17 9,12" fill="currentColor"></polygon>
+              </svg>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Veteran</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">500 XP</span>
+          </div>
+
+          <!-- Elite: 1000 XP (Red) -->
+          <div class="bg-rank-elite-container border border-danger p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-rank-elite">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L3 9L12 22L21 9L12 2Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M12 6V18M7 10H17" stroke="currentColor" stroke-width="2"></path>
+              </svg>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Elite</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1000 XP</span>
+          </div>
+
+          <!-- Arena Legend: 2500 XP (Purple) -->
+          <div class="bg-rank-legend-container border border-rank-legend p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-rank-legend">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L6 6L12 11L18 6L20 17H4Z" stroke="currentColor" stroke-width="2"></path>
+                <rect x="4" y="19" width="16" height="2" fill="currentColor"></rect>
+              </svg>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Arena Legend</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">2500 XP</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leaderboard Controls + Table -->
+      <section aria-label="Leaderboard Standings" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase tracking-wide" data-design-text-token="headline-md">
+            Standings
+          </h2>
+          <div class="inline-flex border border-outline bg-surface-container-lowest" role="tablist" aria-label="Leaderboard timeframe">
+            <button type="button" role="tab" aria-selected="true" data-period="weekly" class="period-tab bg-primary text-on-primary px-gutter-md py-gutter-xs font-label text-label-sm uppercase transition-colors duration-state-change">
+              Weekly
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-period="alltime" class="period-tab bg-transparent text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm uppercase transition-colors duration-state-change">
+              All-Time
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto border border-outline">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface uppercase">Pos</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface uppercase">Participant</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface uppercase">Rank</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface uppercase text-right">Approved Samples</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface uppercase text-right">Total XP</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body" class="divide-y divide-outline-variant bg-surface-container">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Research Integrity Rule -->
+        <div class="bg-surface-container-low border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            XP is awarded strictly after human moderator verification (+5 XP per unique approved offensive training sample). Duplicate phrases, unverified messages, rejected submissions, and severity variations earn 0 XP. Progression rewards useful dataset research—never personal attacks.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Prototype runtime removed; React implements this screen. -->
+
+
+</body></html>
