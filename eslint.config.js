@@ -3,6 +3,9 @@ import hooks from "eslint-plugin-react-hooks";
 export default tseslint.config(
   {
     ignores: [
+      "**/.venv/**",
+      ".local/**",
+      "test-results/**",
       "dist/**",
       "node_modules/**",
       "google-apps-script/**",

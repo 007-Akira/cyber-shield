@@ -1,5 +1,7 @@
 import { defineConfig } from "@playwright/test";
 import { randomBytes, scryptSync } from "node:crypto";
+const port = process.env.E2E_PORT || "3000";
+const baseUrl = "http://localhost:" + port;
 const password =
     process.env.E2E_ADMIN_PASSWORD || randomBytes(24).toString("hex"),
   salt = randomBytes(16);
@@ -9,7 +11,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: baseUrl,
     launchOptions: {
       executablePath:
         process.env.PLAYWRIGHT_CHROME_PATH || "/opt/google/chrome/chrome",
@@ -19,12 +21,15 @@ export default defineConfig({
   },
   webServer: {
     command: "npm run dev",
-    url: "http://localhost:3000",
+    url: baseUrl,
     reuseExistingServer: false,
     env: {
       STORAGE_MODE: "mock",
       MOCK_DATA_FILE: ".local/browser-" + Date.now() + ".json",
-      APP_ORIGIN: "http://localhost:3000",
+      APP_ORIGIN: baseUrl,
+      PORT: port,
+      AI_API_URL: "",
+      AI_API_KEY: "",
       CSRF_SECRET: randomBytes(32).toString("hex"),
       ADMIN_PASSWORD_HASH:
         "scrypt$32768$8$3$" +

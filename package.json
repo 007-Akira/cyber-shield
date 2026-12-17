@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "hash-password": "node scripts/hash-password.mjs",
-    "setup": "node scripts/setup.mjs"
+    "setup": "node scripts/setup.mjs",
+    "dev:ai": "inference-service/.venv/bin/python -m uvicorn --app-dir inference-service app:app --host 127.0.0.1 --port 8004",
+    "test:ai": "inference-service/.venv/bin/python -m pytest inference-service/test_app.py"
   },
   "dependencies": {
     "dotenv": "^17.2.0",

@@ -12,7 +12,7 @@
 | `ADMIN_PASSWORD_HASH` | Output of the local hash command, without shell quotes                     |
 | `APPS_SCRIPT_URL`     | Deployed Google Apps Script `/exec` URL                                    |
 | `APPS_SCRIPT_SECRET`  | Same signing secret as Apps Script properties                              |
-| `AI_API_URL`          | Leave unset; integration is deferred                                       |
+| `AI_API_URL`          | Optional HTTPS base URL of the separately hosted inference service         |
 
 4. Deploy. Set `APP_ORIGIN` to the final domain and redeploy if the domain changes. Separate preview deployments need their own exact origin and preferably a separate study spreadsheet and signing secret. Production never falls back to mock storage.
 5. Verify the landing page, enter the chat, reload to confirm persistent identity, and test moderator login/review/export/logout. Use a second browser context to check shared messages and active counts. Confirm a stale or missing moderator cookie returns 401 from all moderator data endpoints. See the backend deployment guide for the XP reversal smoke test.
@@ -24,3 +24,5 @@ The function has a 30-second limit; the Apps Script fetch times out at 25 second
 Deployment is not performed by the local build. You must own/authorize the spreadsheet and provide Vercel settings. Hosted Google and Vercel endpoints require a real deployment smoke test after configuration.
 
 Implementation references: [Vercel request headers](https://vercel.com/docs/headers/request-headers), [Google Sheets atomic batch updates](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate).
+
+For the model service, follow [the inference deployment guide](../inference-service/README.md). Configure the same private `AI_API_KEY` in both environments. No `VITE_` prefix is used. Rebuild and redeploy Apps Script `Engine.gs` after this integration; the sheet schema is unchanged. The 950 MB model runs outside Vercel.

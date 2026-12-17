@@ -1,6 +1,6 @@
 # CyberShield — The Arena
 
-A Malayalam and Manglish moderation research application built from the supplied Google Stitch screens. Participants receive a pseudonym and persistent browser session without registering. A human moderator reviews samples, approves dataset entries, and awards reversible XP. AI inference is deliberately disabled: every new message is genuinely **not analysed**.
+A Malayalam and Manglish moderation research application built from the supplied Google Stitch screens. Participants receive a pseudonym and persistent browser session without registering. A human moderator reviews samples, approves dataset entries, and awards reversible XP. The optional private inference service runs the supplied **CyberShield-v0.1** binary MuRIL model. Human moderation and XP remain independent of AI predictions. Without a configured or available service, messages retain a genuine **not analysed** status.
 
 ## Run locally
 
@@ -53,7 +53,7 @@ Mutations require the configured origin and a signed double-submit CSRF token, i
 
 ### Dataset and XP rules
 
-Human labels and AI predictions are independent. Reports request review; they never directly classify a message. Moderators may classify any message, dismiss reports without changing classification, reject samples or approve them after confirming fictional research suitability. Use **Save classification** to confirm an offensive category without awarding XP; **Approve training sample** also approves inclusion in the dataset.
+Human labels and AI predictions are independent. The uploaded model returns binary `Offensive` / `Not_offensive` predictions, shown with uncalibrated model scores; it does not assign the five human dataset categories. Reports request review; they never directly classify a message. Moderators may classify any message, dismiss reports without changing classification, reject samples or approve them after confirming fictional research suitability. Use **Save classification** to confirm an offensive category without awarding XP; **Approve training sample** also approves inclusion in the dataset.
 
 An approved offensive sample earns five XP once. Non-offensive/unsupported-language examples can enter the dataset but earn zero XP. Rejection or non-offensive reclassification appends a reversal to `XPTransactions`; repeated approval is idempotent. A stale moderation revision returns HTTP 409 so two moderators cannot silently overwrite a decision. Reapproving a previously rejected sample restores its net award to five, never ten. The ledger remains auditable.
 
@@ -93,9 +93,11 @@ API tests use local loopback listeners. Browser tests create an isolated mock da
 
 Tests cover registration persistence and concurrency, authorization, moderator auth/logout/rate limits, CSRF, cookie attributes, messages, reporting, Unicode/HTML-safe rendering, duplicate detection, stale revisions, approval idempotence and reversals, rank thresholds, leaderboard calculations, CSV privacy, Apps Script signatures/replay protection and atomic commit failure. Actual hosted Sheets/Vercel verification requires owner credentials and is a deployment step.
 
-## Future MuRIL integration
+## MuRIL inference integration
 
-`server/inference.ts` defines the future service interface and response (`message_id`, `predicted_label`, `confidence`, `model_version`). `AI_API_URL` is reserved for a future FastAPI service; it is intentionally not called in this release. No model is trained, downloaded or executed. A future adapter should use authenticated requests, timeouts and label validation, persist predictions independently of human labels, and preserve manual chat/review if inference is unavailable.
+[The inference service guide](inference-service/README.md) covers extracting the supplied archive, installing CPU dependencies, setting `AI_API_URL` / `AI_API_KEY`, and running `npm run dev:ai` beside the web app. Weights remain outside Git and the frontend. The service uses the artifact's threshold of 0.06 and maximum token length of 128. Scores are uncalibrated; targeted insult categories and unsupported-language detection require human review.
+
+Messages are stored before the private authenticated service is called. Valid predictions are persisted separately from human labels and never award XP. A four-second inference timeout or service failure leaves chat and manual moderation usable. `GET /api/session/me` reports model health without exposing its URL or key. Existing messages are not automatically backfilled. Run `npm run test:ai` for the Python service tests and `npm test` for integration coverage.
 
 ## Operational limits
 

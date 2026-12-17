@@ -7,7 +7,7 @@ Start with `GET /api/session/me` to restore identity and set a signed CSRF cooki
 | Method / path              | Authentication     | Body/query and result                                                                       |
 | -------------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
 | POST `/api/session/join`   | CSRF               | `{}` → participant; creates or restores a persistent browser cookie                         |
-| GET `/api/session/me`      | Optional session   | `{participant, admin, storage}`; participant is null if absent/expired                      |
+| GET `/api/session/me`      | Optional session   | `{participant, admin, storage, inference}`; participant is null if absent/expired           |
 | GET `/api/messages`        | Participant        | optional `before=m-51`; latest 50 before cursor, `{messages, active, participant, hasMore}` |
 | POST `/api/messages`       | Participant + CSRF | `{text}`; 1–2000 characters, original Unicode, returns message                              |
 | POST `/api/reports`        | Participant + CSRF | `{message_id, report_type: "missed" or "incorrect"}`; repeated open reports deduplicated    |
@@ -24,6 +24,6 @@ Moderation decisions: `classify` (requires a machine label), `approve` (requires
 
 Dataset labels: `Not_offensive`, `Offensive_Targeted_Insult_Individual`, `Offensive_Targeted_Insult_Group`, `Offensive_Untargetede` (original spelling preserved), `not-malayalam`. Client-facing readable names are in `src/shared.ts`.
 
-Statuses: `Unreviewed`, `Pending review`, `Confirmed offensive`, `Confirmed non-offensive`, `Rejected`. New messages have null AI label/confidence/model version. A report moves an unreviewed message to pending review; it does not erase a previous human decision. `incorrect` reports require a genuine offensive AI prediction. Dismissal resolves open reports without changing an existing human classification.
+Statuses: `Unreviewed`, `Pending review`, `Confirmed offensive`, `Confirmed non-offensive`, `Rejected`. New messages start with null AI fields. If configured inference succeeds, the server saves a binary `Offensive` / `Not_offensive` label, uncalibrated class score and model version. Failure leaves the fields null. AI predictions do not change human classifications or XP. `inference` in the session response reports configured/available status and, when healthy, model version and threshold; it never includes the private service URL or key. A report moves an unreviewed message to pending review; it does not erase a previous human decision. `incorrect` reports require a genuine offensive AI prediction. Dismissal resolves open reports without changing an existing human classification.
 
 Error statuses: 400 invalid body/label/decision, 401 absent/expired session or incorrect passkey, 403 CSRF/origin failure, 404 missing route/message, 409 duplicate/conflicting review, 413 oversized request, 415 unsupported content type, 429 rate limit, 503 configuration/storage failure. Message/report rates are per participant; registration and login rates use hashed ingress IPs. Messages and reports do not expose reporter identities publicly.
