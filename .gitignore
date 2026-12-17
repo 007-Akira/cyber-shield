@@ -11,3 +11,13 @@ credentials*.json
 
 # Local reference dataset; do not publish research data with application source.
 /readable_dataset.csv
+
+# Model artifacts and private Python environment
+*.zip
+*.safetensors
+*.onnx
+*.pt
+*.bin
+.venv/
+__pycache__/
+.pytest_cache/
