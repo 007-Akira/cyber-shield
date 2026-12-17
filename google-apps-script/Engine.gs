@@ -36,6 +36,10 @@ var ArenaEngine = (() => {
     Offensive_Untargetede: "Untargeted offensive language",
     "not-malayalam": "Unsupported language"
   };
+  var AI_LABELS = {
+    ...LABELS,
+    Offensive: "Offensive (binary)"
+  };
   var RANKS = [
     { name: "Rookie", xp: 0, color: "#A1A1AA" },
     { name: "Challenger", xp: 100, color: "#D98A4E" },
@@ -45,7 +49,7 @@ var ArenaEngine = (() => {
     { name: "Arena Legend", xp: 2500, color: "#D8B4FE" }
   ];
   var rankFor = (xp) => [...RANKS].reverse().find((r) => xp >= r.xp) || RANKS[0];
-  var isOffensive = (label) => !!label?.startsWith("Offensive_");
+  var isOffensive = (label) => label === "Offensive" || !!label?.startsWith("Offensive_");
 
   // server/domain.ts
   var AppError = class extends Error {
@@ -244,6 +248,20 @@ var ArenaEngine = (() => {
       };
       s.Messages.push(m);
       return present(m);
+    }
+    if (c.action === "prediction") {
+      const user = participant();
+      const p = c.prediction;
+      const message = s.Messages.find(
+        (m) => m.id === c.message_id && m.user_id === user.id
+      );
+      if (!message) fail(404, "NOT_FOUND", "Message not found.");
+      if (!p || p.message_id !== message.id || !["Offensive", "Not_offensive"].includes(p.predicted_label) || typeof p.confidence !== "number" || !Number.isFinite(p.confidence) || p.confidence < 0 || p.confidence > 1 || typeof p.model_version !== "string" || !p.model_version.length || p.model_version.length > 120)
+        fail(400, "INVALID", "Invalid AI prediction.");
+      message.ai_label = p.predicted_label;
+      message.ai_confidence = p.confidence;
+      message.model_version = p.model_version;
+      return present(message);
     }
     if (c.action === "report") {
       const u = participant();

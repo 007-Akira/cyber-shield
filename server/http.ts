@@ -10,6 +10,11 @@ import {
   verifyCsrf,
   verifyPassword,
 } from "./security";
+import {
+  createInference,
+  type InferenceService,
+  DisabledInference,
+} from "./inference";
 import type { Message, SessionInfo } from "../src/shared";
 export interface Config {
   origin: string;
@@ -82,7 +87,11 @@ async function body(req: IncomingMessage) {
     throw new AppError(400, "INVALID_JSON", "Invalid JSON body.");
   }
 }
-export function createHandler(storage: Storage, cfg: Config) {
+export function createHandler(
+  storage: Storage,
+  cfg: Config,
+  inference: InferenceService = new DisabledInference(),
+) {
   return async (req: IncomingMessage, res: ServerResponse) => {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -134,7 +143,11 @@ export function createHandler(storage: Storage, cfg: Config) {
         storage.run({ ...c, action, ...extra });
       let data: unknown;
       if (path === "/api/session/me" && method === "GET") {
-        data = { ...((await run("me")) as object), storage: storage.mode };
+        data = {
+          ...((await run("me")) as object),
+          storage: storage.mode,
+          inference: await inference.status(),
+        };
         let csrf = cookies[prefix + "cs_csrf"];
         if (!csrf || !verifyCsrf(csrf, cfg.csrfSecret))
           csrf = csrfValue(cfg.csrfSecret);
@@ -150,9 +163,23 @@ export function createHandler(storage: Storage, cfg: Config) {
         data = await run("messages", {
           before: url.searchParams.get("before") || undefined,
         });
-      else if (path === "/api/messages" && method === "POST")
-        data = await run("send", { text: input.text });
-      else if (path === "/api/reports" && method === "POST")
+      else if (path === "/api/messages" && method === "POST") {
+        const message = (await run("send", { text: input.text })) as Message;
+        data = message;
+        try {
+          const prediction = await inference.predict(message);
+          if (prediction)
+            data = await run("prediction", {
+              message_id: message.id,
+              prediction,
+            });
+        } catch {
+          // A stored message remains usable when inference or its persistence fails.
+          console.warn(
+            "AI prediction unavailable; message retained for human review.",
+          );
+        }
+      } else if (path === "/api/reports" && method === "POST")
         data = await run("report", {
           message_id: input.message_id,
           report_type: input.report_type,
@@ -265,7 +292,7 @@ export function createHandler(storage: Storage, cfg: Config) {
 let handler: ReturnType<typeof createHandler>;
 export default async function api(req: IncomingMessage, res: ServerResponse) {
   try {
-    handler ??= createHandler(createStorage(), config());
+    handler ??= createHandler(createStorage(), config(), createInference());
     return await handler(req, res);
   } catch {
     res.statusCode = 503;

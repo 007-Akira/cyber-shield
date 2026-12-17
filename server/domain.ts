@@ -71,6 +71,12 @@ export const emptyState = (): State => ({
   RateLimits: [],
 });
 export interface Command {
+  prediction?: {
+    message_id: string;
+    predicted_label: "Offensive" | "Not_offensive";
+    confidence: number;
+    model_version: string;
+  };
   action: string;
   token?: string;
   adminToken?: string;
@@ -287,6 +293,32 @@ export function execute(s: State, c: Command, now = new Date().toISOString()) {
     };
     s.Messages.push(m);
     return present(m);
+  }
+  if (c.action === "prediction") {
+    const user = participant();
+    const p = c.prediction;
+    const message = s.Messages.find(
+      (m) => m.id === c.message_id && m.user_id === user.id,
+    );
+    if (!message) fail(404, "NOT_FOUND", "Message not found.");
+    if (
+      !p ||
+      p.message_id !== message.id ||
+      !["Offensive", "Not_offensive"].includes(p.predicted_label) ||
+      typeof p.confidence !== "number" ||
+      !Number.isFinite(p.confidence) ||
+      p.confidence < 0 ||
+      p.confidence > 1 ||
+      typeof p.model_version !== "string" ||
+      !p.model_version.length ||
+      p.model_version.length > 120
+    )
+      fail(400, "INVALID", "Invalid AI prediction.");
+    // Predictions never change human classification, dataset approval, or XP.
+    message.ai_label = p.predicted_label;
+    message.ai_confidence = p.confidence;
+    message.model_version = p.model_version;
+    return present(message);
   }
   if (c.action === "report") {
     const u = participant();

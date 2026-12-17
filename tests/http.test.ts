@@ -3,6 +3,7 @@ import { randomBytes, scryptSync } from "node:crypto";
 import { afterEach, describe, expect, it } from "vitest";
 import { createHandler } from "../server/http";
 import { MockStorage, createStorage } from "../server/storage";
+import type { InferenceService } from "../server/inference";
 import { verifyPassword } from "../server/security";
 const password = "fictional-test-passphrase",
   salt = randomBytes(16),
@@ -26,14 +27,22 @@ afterEach(
       } else resolve();
     }),
 );
-async function client(production = false, preParsed = false) {
+async function client(
+  production = false,
+  preParsed = false,
+  inference?: InferenceService,
+) {
   const storage = new MockStorage();
-  const handler = createHandler(storage, {
-    origin: "http://localhost:3000",
-    csrfSecret: "test-secret-".repeat(5),
-    passwordHash: hash,
-    production,
-  });
+  const handler = createHandler(
+    storage,
+    {
+      origin: "http://localhost:3000",
+      csrfSecret: "test-secret-".repeat(5),
+      passwordHash: hash,
+      production,
+    },
+    inference,
+  );
   server = createServer(async (req, res) => {
     if (preParsed && req.method === "POST") {
       let raw = "";
@@ -181,6 +190,47 @@ describe("HTTP permissions, sessions and validation", () => {
     await request("/session/me");
     expect((await request("/session/join", {})).status).toBe(200);
     expect((await request("/admin/login", { password })).status).toBe(200);
+  });
+  it("persists actual predictions and retains chat when inference is unavailable", async () => {
+    let available = true;
+    const { request } = await client(false, false, {
+      status: async () => ({ configured: true, available }),
+      predict: async (message) =>
+        available
+          ? {
+              message_id: message.id,
+              predicted_label: "Offensive",
+              confidence: 0.08,
+              model_version: "CyberShield-v0.1",
+            }
+          : null,
+    });
+    await request("/session/me");
+    await request("/session/join", {});
+    const first = await (
+      await request("/messages", {
+        text: "Fictional model example",
+        ai_label: "Not_offensive",
+      })
+    ).json();
+    expect(first.data).toMatchObject({
+      ai_label: "Offensive",
+      human_label: null,
+      model_version: "CyberShield-v0.1",
+    });
+    expect(
+      (
+        await request("/reports", {
+          message_id: first.data.id,
+          report_type: "incorrect",
+        })
+      ).status,
+    ).toBe(200);
+    available = false;
+    const second = await (
+      await request("/messages", { text: "Fictional manual example" })
+    ).json();
+    expect(second.data).toMatchObject({ ai_label: null, human_label: null });
   });
   it("routes rewritten Vercel function URLs", async () => {
     const { request } = await client();

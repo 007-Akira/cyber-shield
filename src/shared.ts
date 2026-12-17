@@ -6,6 +6,17 @@ export const LABELS = {
   "not-malayalam": "Unsupported language",
 } as const;
 export type Label = keyof typeof LABELS;
+export const AI_LABELS = {
+  ...LABELS,
+  Offensive: "Offensive (binary)",
+} as const;
+export type AiLabel = keyof typeof AI_LABELS;
+export interface AiStatus {
+  configured: boolean;
+  available: boolean;
+  model_version?: string;
+  threshold?: number;
+}
 export const RANKS = [
   { name: "Rookie", xp: 0, color: "#A1A1AA" },
   { name: "Challenger", xp: 100, color: "#D98A4E" },
@@ -17,7 +28,7 @@ export const RANKS = [
 export const rankFor = (xp: number) =>
   [...RANKS].reverse().find((r) => xp >= r.xp) || RANKS[0];
 export const isOffensive = (label: string | null) =>
-  !!label?.startsWith("Offensive_");
+  label === "Offensive" || !!label?.startsWith("Offensive_");
 export type Status =
   | "Unreviewed"
   | "Pending review"
@@ -37,7 +48,7 @@ export interface Message {
   pseudonym: string;
   text: string;
   created_at: string;
-  ai_label: Label | null;
+  ai_label: AiLabel | null;
   ai_confidence: number | null;
   model_version: string | null;
   human_label: Label | null;
@@ -68,6 +79,7 @@ export interface SessionInfo {
   participant: Participant | null;
   admin: boolean;
   storage: "mock" | "sheets";
+  inference?: AiStatus;
 }
 export interface Feed {
   messages: Message[];
