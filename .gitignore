@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.local/
+test-results/
+playwright-report/
+*.log
+credentials*.json
+
+# Local reference dataset; do not publish research data with application source.
+/readable_dataset.csv

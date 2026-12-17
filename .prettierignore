@@ -1,0 +1,7 @@
+node_modules
+dist
+design
+google-apps-script/Engine.gs
+.local
+test-results
+package-lock.json
