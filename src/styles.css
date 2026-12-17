@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+  }
+  ::selection {
+    @apply bg-primary text-on-primary;
+  }
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-primary outline-offset-2;
+  }
+  input:not([type="radio"]):not([type="checkbox"]),
+  textarea,
+  select {
+    @apply bg-surface-container-lowest border border-outline text-on-surface px-4 py-2 rounded-none text-body-md;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply accent-primary mt-0.5 shrink-0;
+  }
+  textarea {
+    @apply font-malayalam;
+  }
+  select {
+    max-width: 100%;
+  }
+}
+@layer components {
+  .page {
+    @apply mx-auto w-full px-4 md:px-6 py-6;
+  }
+  .panel {
+    @apply bg-surface-container border border-outline p-4;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 border border-outline bg-surface-container-low px-2 py-1 text-label-sm uppercase;
+  }
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-4 py-2 rounded-sm text-label-sm uppercase tracking-wider transition-colors;
+  }
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-1 border border-outline bg-surface-container-low hover:bg-surface-container-high px-3 py-2 text-label-sm uppercase transition-colors;
+  }
+  .icon-button {
+    @apply inline-flex items-center justify-center w-8 h-8 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high shrink-0;
+  }
+  .avatar {
+    @apply w-9 h-9 border border-outline bg-surface-container-highest flex items-center justify-center shrink-0;
+  }
+  .message-text {
+    @apply font-malayalam text-malayalam-md whitespace-pre-wrap break-words;
+    overflow-wrap: anywhere;
+  }
+  .table-wrap {
+    @apply w-full overflow-x-auto border border-outline;
+  }
+  table {
+    @apply w-full text-left border-collapse text-body-md;
+  }
+  th {
+    @apply bg-surface-container-low text-label-sm uppercase border-b border-outline;
+  }
+  th,
+  td {
+    @apply px-4 py-3;
+  }
+  td {
+    @apply border-b border-outline-variant;
+  }
+  tbody {
+    @apply bg-surface-container;
+  }
+  .self-row {
+    @apply bg-surface-container-high border-l-2 border-l-primary;
+  }
+  .sidebar-button {
+    @apply flex items-center gap-2 text-label-sm uppercase text-left px-2 py-3 border-l-2 border-transparent text-on-surface-variant hover:bg-surface-container;
+  }
+  .sidebar-button.selected {
+    @apply bg-surface-container-high border-primary text-on-surface;
+  }
+  .modal {
+    @apply bg-surface-container border border-outline text-on-surface p-6 w-[calc(100%-32px)] max-w-md;
+  }
+  .modal::backdrop {
+    background: rgb(0 0 0 / 0.8);
+  }
+  .radio-option {
+    @apply flex items-center gap-2 bg-surface-container-low border border-outline-variant p-3 text-body-md;
+  }
+  .dev-banner {
+    @apply relative z-30 text-label-sm text-warning bg-warning-container px-4 py-1 text-center;
+  }
+}
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-size: 20px;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.arena-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #0b0b0d, rgba(11, 11, 13, 0.86)),
+    url("https://lh3.googleusercontent.com/aida/ALJJyrD_exzSMyl3VAiiXIgN8SPFDmlXYX9nwMPrA8dve4sNGGiGgs7kzbpUdxXOky3oTjbuQ5atRvokqBLRd0os-4eA6cslQcK2_DZ1YuYWVz7GoQVTOAmRxF1f6zxeSsOqQ9a_ddgOrT8AZnmptswUXJ-dvyvjIIoElqXsbpiIBBXo80dD_k9D-UVMkrbXu4HOHAmAzvRUtylM5Nsx4dfn2vn2V7UJpdr8XqqOMX4t0EOgTtK_")
+      center/cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
