@@ -5,6 +5,8 @@ import {
   rankFor,
   isOffensive,
   LABELS,
+  AI_LABELS,
+  type AiStatus,
   type Message,
   type Participant,
 } from "./shared";
@@ -138,7 +140,7 @@ export function Progress({ participant }: { participant: Participant }) {
     </div>
   );
 }
-export function Notice() {
+export function Notice({ inference }: { inference?: AiStatus }) {
   return (
     <section
       className="panel bg-surface-container-low flex gap-2 text-left"
@@ -155,7 +157,9 @@ export function Notice() {
           Submitted messages are stored as training samples for Malayalam and
           Manglish moderation research. Use fictional examples only. Do not
           target real people or participants. No personal details are required.
-          AI analysis is not yet enabled.
+          {inference?.configured
+            ? " AI predictions are binary research signals with uncalibrated scores. Human moderators decide dataset labels and XP."
+            : " AI analysis is not enabled."}
         </p>
       </div>
     </section>
@@ -200,7 +204,9 @@ export function MessageCard({
   const color =
     m.moderation_status === "Pending review"
       ? "border-warning"
-      : m.moderation_status === "Confirmed offensive"
+      : m.moderation_status === "Confirmed offensive" ||
+          (isOffensive(m.ai_label) &&
+            m.moderation_status !== "Confirmed non-offensive")
         ? "border-danger"
         : self
           ? "border-outline border-l-2 border-l-on-surface"
@@ -258,7 +264,7 @@ export function MessageCard({
           <div className="mt-2 flex flex-wrap gap-2 text-label-sm text-on-surface-variant">
             <span>
               {m.ai_label
-                ? `AI: ${LABELS[m.ai_label]}${m.ai_confidence !== null ? " · " + Math.round(m.ai_confidence * 100) + "%" : ""}`
+                ? `AI: ${AI_LABELS[m.ai_label]}${m.ai_confidence !== null ? " · model score " + (m.ai_confidence * 100).toFixed(1) + "% (uncalibrated)" : ""} · ${m.model_version}`
                 : "AI: Not analysed"}
             </span>
             {m.human_label && <span>Human: {LABELS[m.human_label]}</span>}

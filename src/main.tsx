@@ -70,6 +70,10 @@ function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     void reload();
+    const timer = setInterval(() => {
+      if (!document.hidden) void reload();
+    }, 30000);
+    return () => clearInterval(timer);
   }, [reload]);
   return (
     <Session.Provider value={{ info, reload, error }}>
@@ -160,7 +164,7 @@ function Landing() {
           </button>
           <ErrorBox>{error || sessionError}</ErrorBox>
           <div className="w-full max-w-xl mt-2">
-            <Notice />
+            <Notice inference={info?.inference} />
           </div>
         </div>
       </main>
@@ -316,7 +320,7 @@ function Chat() {
         </div>
       </header>
       <main className="max-w-5xl mx-auto px-4 md:px-6 py-6 flex flex-col gap-4 pb-44">
-        <Notice />
+        <Notice inference={info?.inference} />
         <ErrorBox>{error || feed.error}</ErrorBox>
         {notice && (
           <p role="status" className="text-success text-body-md">
@@ -377,7 +381,14 @@ function Chat() {
             </button>
           </div>
           <div className="flex justify-between gap-2 text-label-sm text-on-surface-variant mt-1">
-            <span>AI not analysed · Human review enabled</span>
+            <span>
+              {info?.inference?.available
+                ? info.inference.model_version
+                : info?.inference?.configured
+                  ? "AI unavailable"
+                  : "AI not configured"}{" "}
+              · Human review enabled
+            </span>
             <span>{text.length}/2000</span>
           </div>
         </form>
@@ -795,7 +806,7 @@ function ReviewCard({
   );
 }
 function Dashboard() {
-  const { reload } = useContext(Session),
+  const { info, reload } = useContext(Session),
     navigate = useNavigate();
   const [section, setSection] = useState("overview"),
     [filter, setFilter] = useState("all"),
@@ -922,7 +933,13 @@ function Dashboard() {
               review.
             </p>
           </div>
-          <span className="badge">AI not configured</span>
+          <span className="badge">
+            {info?.inference?.available
+              ? info.inference.model_version
+              : info?.inference?.configured
+                ? "AI unavailable · manual review enabled"
+                : "AI not configured"}
+          </span>
         </header>
         <ErrorBox>
           {error || stats.error || feed.error || dataset.error}
